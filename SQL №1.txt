@@ -1,0 +1,71 @@
+CREATE DATABASE StudentsDB;
+USE StudentsDB;
+
+CREATE TABLE Student (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    surname VARCHAR(50),
+    name VARCHAR(50),
+    patronymic VARCHAR(50),
+    birth_date DATE,
+    gender VARCHAR(10),
+    group_name VARCHAR(20),
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    city VARCHAR(50)
+);
+
+INSERT INTO Student VALUES (DEFAULT, 'Ivanenko', 'Oleg', 'Petrovich', '2005-03-15', 'Male', 'KN-21', '0671112233', 'oleg@gmail.com', 'Kyiv');
+
+INSERT INTO Student VALUES (DEFAULT, 'Petrenko', 'Maria', 'Ivanivna', '2004-07-20', 'Female', 'KN-22', '0672223344', 'maria@gmail.com', 'Lviv');
+
+INSERT INTO Student VALUES (DEFAULT, 'Shevchenko', 'Andriy', 'Oleksandrovich', '2005-01-10', 'Male', 'KN-21', '0673334455', 'andriy@gmail.com', 'Odesa');
+
+INSERT INTO Student VALUES (DEFAULT, 'Kovalenko', 'Anna', 'Serhiivna', '2004-11-05', 'Female', 'KN-23', '0674445566', 'anna@gmail.com', 'Kharkiv');
+
+INSERT INTO Student VALUES (DEFAULT, 'Bondarenko', 'Maksym', 'Viktorovych', '2005-06-12', 'Male', 'KN-22', '0675556677', 'max@gmail.com', 'Dnipro');
+
+INSERT INTO Student VALUES (DEFAULT, 'Melnyk', 'Sofia', 'Andriivna', '2004-09-25', 'Female', 'KN-21', '0676667788', 'sofia@gmail.com', 'Kyiv');
+
+INSERT INTO Student VALUES (DEFAULT, 'Tkachenko', 'Dmytro', 'Olegovych', '2005-02-18', 'Male', 'KN-23', '0677778899', 'dmytro@gmail.com', 'Poltava');
+
+INSERT INTO Student VALUES (DEFAULT, 'Moroz', 'Olena', 'Mykolaivna', '2004-12-30', 'Female', 'KN-22', '0678889900', 'olena@gmail.com', 'Lviv');
+
+INSERT INTO Student VALUES (DEFAULT, 'Lysenko', 'Igor', 'Vasylovych', '2005-04-08', 'Male', 'KN-21', '0679990011', 'igor@gmail.com', 'Chernihiv');
+
+INSERT INTO Student VALUES (DEFAULT, 'Romanenko', 'Kateryna', 'Pavlivna', '2004-08-14', 'Female', 'KN-23', '0670001122', 'katya@gmail.com', 'Odesa');
+
+ALTER TABLE Student ADD average_grade DECIMAL(4,2);
+
+ALTER TABLE Student ADD scholarship DECIMAL(10,2);
+
+ALTER TABLE Student ADD enrollment_year INT;
+
+SELECT * FROM Student;
+
+SELECT surname, name, group_name FROM Student;
+
+SELECT surname, name, birth_date, group_name, email FROM Student;
+
+
+UPDATE Student
+SET average_grade = 95.5,
+    scholarship = 2000,
+    enrollment_year = 2023,
+    city = 'Kyiv'
+WHERE id = 1;
+
+UPDATE Student
+SET average_grade = 89.5,
+    scholarship = 1500,
+    enrollment_year = 2023,
+    city = 'Lviv'
+WHERE id = 2;
+
+UPDATE Student
+SET average_grade = 92.0,
+    scholarship = 1800,
+    enrollment_year = 2023,
+    city = 'Odesa'
+WHERE id = 3;
+
+SELECT * FROM Student;
